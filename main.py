@@ -24,10 +24,20 @@ STORY = (
 )
 
 
+def _sentence_count(text):
+    # The bounty asks for exactly two sentences: count sentence-ending
+    # punctuation (the story's "03:00" carries none).
+    return sum(1 for ch in text if ch in ".!?")
+
+
 def main():
     if not 1 <= len(STORY) <= MAX_CHARS:
         raise SystemExit(
             f"story must be 1-{MAX_CHARS} characters, got {len(STORY)}"
+        )
+    if _sentence_count(STORY) != 2:
+        raise SystemExit(
+            f"story must be exactly 2 sentences, got {_sentence_count(STORY)}"
         )
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
